@@ -10,12 +10,13 @@ One Revit manifest loads the KMep host from `D:\SDK_HD\kmep` by default. The ins
 
 The Electrical and HVAC buttons appear only after their DLLs exist. No implementation of those disciplines is included yet.
 The Water DLL also contains the General health check and Validation connector audit commands. These appear in separate ribbon panels and are dispatched through the same hotloader.
+The Validation panel also has **Quét đầu nối**, which exports a UTF-8 CSV of device connector status, system, diameter, position and direction in host coordinates. Loaded Revit Links are scanned read-only; unloaded links are reported as such. This is an inventory, not a determination of which connectors are required by the approved design.
+**Kiểm tra catalogue** exports the fitting/type inventory and the Pipe Type Routing Preferences in two CSV files. It reports an absent drain wye catalogue entry but does not treat an unloaded family as proof that its size is unsupported.
 
 Initial setup (PowerShell, Revit 2024 and .NET Framework 4.8 required):
 
 ```powershell
-dotnet msbuild .\KMepHotloader\KMep.Hotloader.csproj /p:Configuration=Release
-.\KMepSupplyRouter2024\build.ps1 -OutputName KMep.Water.dll
+dotnet msbuild .\KMep.sln /p:Configuration=Release
 .\KMepHotloader\Install-Revit2024.ps1
 ```
 
@@ -28,3 +29,5 @@ To rebuild Water during an open Revit session:
 ```
 
 Click the Water button again to run the new version. The host checks the module hash at each command invocation and loads a shadow copy so the installed DLL remains replaceable. Previous versions remain in the Revit process until restart; do not update a module while its command is executing. A new discipline requires its DLL to implement the command class above and a Revit restart to reveal its button. The host does not hot-reload its own ribbon configuration.
+
+The independent drain-slope example from the AutoPlumbing plan can be compiled and run with .NET Framework `csc.exe` using `KLPlumbingCore/DrainSlope.cs` and `KLPlumbingCore/DrainSlopeTests.cs`. It does not create Revit elements or set a project-wide default slope.

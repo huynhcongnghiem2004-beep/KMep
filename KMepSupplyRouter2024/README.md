@@ -42,6 +42,8 @@ Một giao dịch nhóm chứa nạp family, tạo ống, tách ống chính, l�
 - `KMep / General`: kiểm tra DLL, thư viện Bình Minh, catalogue và môi trường Revit 2024.
 - `KMep / Plumbing`: nối ống cấp nước 3D bằng router đã chứng thực.
 - `KMep / Validation`: audit connector cấp nước còn trống và xuất JSON/CSV.
+- `KMep / Validation / Quét đầu nối`: xuất CSV connector của thiết bị trong mô hình và Revit Link đã nạp; chưa suy luận đầu nào bắt buộc theo thiết kế.
+- `KMep / Validation / Kiểm tra catalogue`: xuất CSV tổ hợp phụ kiện, family/type đã nạp và quy tắc Routing Preferences của Pipe Type; chỉ đọc, chưa xác nhận tổ hợp chạc thoát hợp lệ.
 - `KMep / HVAC`, `KMep / Electrical`: nút chỉ xuất hiện khi DLL riêng của hạng mục được cài đặt; route thực chưa được triển khai.
 - Tất cả báo cáo hiện tại được lưu trong thư mục `results` của build.
 - Biểu tượng ribbon nằm trong thư mục `Icons`, gồm hai kích thước 16×16 và 32×32, tone navy/cyan phẳng hiện đại.

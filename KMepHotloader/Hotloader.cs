@@ -61,7 +61,11 @@ namespace KMep.Hotloader
             new Module("Electrical", "KMep.Electrical.dll", "KMep.Electrical.Command", "KMep.Electrical", "Electrical",
                 "Điện", typeof(ElectricalCommand).FullName, "Công cụ điện KMep.", "Electrical"),
             new Module("HVAC", "KMep.HVAC.dll", "KMep.HVAC.Command", "KMep.HVAC", "HVAC",
-                "HVAC", typeof(HvacCommand).FullName, "Công cụ HVAC KMep.", "HVAC")
+                "HVAC", typeof(HvacCommand).FullName, "Công cụ HVAC KMep.", "HVAC"),
+            new Module("Water", "KMep.Water.dll", "KMep.Core.ConnectorSurveyCommand", "KMep.ConnectorSurvey", "Validation",
+                "Quét\nđầu nối", typeof(ConnectorSurveyProxy).FullName, "Xuất CSV các đầu nối thiết bị trong mô hình và Revit Link đã nạp.", "Audit"),
+            new Module("Water", "KMep.Water.dll", "KMep.Core.CatalogueSurveyCommand", "KMep.CatalogueSurvey", "Validation",
+                "Kiểm tra\ncatalogue", typeof(CatalogueSurveyProxy).FullName, "Đối chiếu phụ kiện và Routing Preferences với dự án; không sửa mô hình.", "Audit")
         };
 
         private Module(string folder, string fileName, string commandClass, string buttonId, string panel,
@@ -96,6 +100,12 @@ namespace KMep.Hotloader
             try
             {
                 if (!File.Exists(module.SourcePath)) throw new FileNotFoundException("Chưa cài DLL hạng mục", module.SourcePath);
+                if (module.Folder == "Water")
+                {
+                    string libraryDll = Path.Combine(Module.Root, "BinhMinhLibrary",
+                        "BinhMinh_Parametric_Revit2024_mm", "BinhMinh.Parametric2024.dll");
+                    if (!File.Exists(libraryDll)) throw new FileNotFoundException("Thiếu thư viện Bình Minh", libraryDll);
+                }
                 byte[] bytes = File.ReadAllBytes(module.SourcePath);
                 string version;
                 using (var sha = SHA256.Create()) version = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
@@ -122,6 +132,8 @@ namespace KMep.Hotloader
             catch (Exception error)
             {
                 message = "KMep " + module.Folder + ": " + error.GetBaseException().Message;
+                var missingFile = error as FileNotFoundException;
+                if (missingFile != null) message += "\n" + missingFile.FileName;
                 TaskDialog.Show("KMep Hotloader", message);
                 return Result.Failed;
             }
@@ -157,5 +169,17 @@ namespace KMep.Hotloader
     {
         public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
         { return Loader.Execute(Module.All[4], data, ref message, elements); }
+    }
+    [Transaction(TransactionMode.Manual)]
+    public sealed class ConnectorSurveyProxy : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+        { return Loader.Execute(Module.All[5], data, ref message, elements); }
+    }
+    [Transaction(TransactionMode.Manual)]
+    public sealed class CatalogueSurveyProxy : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+        { return Loader.Execute(Module.All[6], data, ref message, elements); }
     }
 }

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $manifest = Join-Path $env:APPDATA 'Autodesk\Revit\Addins\2024\KMep.PlumbingPro.addin'
 $hostDll = Join-Path $PSScriptRoot 'bin\Release\KMep.Hotloader.dll'
-$waterDll = Join-Path $repoRoot 'KMepSupplyRouter2024\KMep.Water.dll'
+$waterDll = Join-Path $repoRoot 'KMepSupplyRouter2024\bin\Release\KMep.Water.dll'
 $library = Join-Path $repoRoot 'BinhMinhLibrary\BinhMinh_Parametric_Revit2024_mm'
 if (!(Test-Path $hostDll) -or !(Test-Path $waterDll) -or !(Test-Path $library)) {
     throw 'Build the host and Water module before installation.'

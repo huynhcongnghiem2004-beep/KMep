@@ -1,0 +1,27 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>KMep.Water</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'"><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'"><DebugSymbols>true</DebugSymbols><OutputPath>bin\Debug\</OutputPath></PropertyGroup>
+  <PropertyGroup><RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit 2024</RevitInstallDir></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RevitAPI"><HintPath>$(RevitInstallDir)\RevitAPI.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="RevitAPIUI"><HintPath>$(RevitInstallDir)\RevitAPIUI.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="BinhMinh.Parametric2024"><HintPath>..\BinhMinhLibrary\BinhMinh_Parametric_Revit2024_mm\BinhMinh.Parametric2024.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="System"/><Reference Include="System.Core"/>
+    <Reference Include="System.Web.Extensions"/><Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Drawing"/><Reference Include="System.Xaml"/>
+    <Reference Include="PresentationCore"/><Reference Include="WindowsBase"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Planner.cs"/><Compile Include="Router.cs"/>
+    <Compile Include="Core.cs"/><Compile Include="App.cs"/><Compile Include="IntegrationTests.cs"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

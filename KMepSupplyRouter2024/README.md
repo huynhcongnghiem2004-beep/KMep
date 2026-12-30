@@ -37,6 +37,17 @@ Một giao dịch nhóm chứa nạp family, tạo ống, tách ống chính, l�
 - Phụ thuộc thư mục `../BinhMinhLibrary/BinhMinh_Parametric_Revit2024_mm`, gồm DLL, catalogue và family nhiều Type. Giữ nguyên quan hệ hai thư mục này.
 - `Install-Revit2024.ps1` sao lưu và cập nhật manifest KMep có AddInId cũ, giữ nguyên các add-in khác. Manifest cũ trong thư mục bản cập nhật có thể dùng để phục hồi.
 
+## Cấu trúc ribbon MEP hiện tại
+
+- `KMep / General`: kiểm tra DLL, thư viện Bình Minh, catalogue và môi trường Revit 2024.
+- `KMep / Plumbing`: nối ống cấp nước 3D bằng router đã chứng thực.
+- `KMep / Validation`: audit connector cấp nước còn trống và xuất JSON/CSV.
+- `KMep / Validation / Quét đầu nối`: xuất CSV connector của thiết bị trong mô hình và Revit Link đã nạp; chưa suy luận đầu nào bắt buộc theo thiết kế.
+- `KMep / Validation / Kiểm tra catalogue`: xuất CSV tổ hợp phụ kiện, family/type đã nạp và quy tắc Routing Preferences của Pipe Type; chỉ đọc, chưa xác nhận tổ hợp chạc thoát hợp lệ.
+- `KMep / HVAC`, `KMep / Electrical`: nút chỉ xuất hiện khi DLL riêng của hạng mục được cài đặt; route thực chưa được triển khai.
+- Tất cả báo cáo hiện tại được lưu trong thư mục `results` của build.
+- Biểu tượng ribbon nằm trong thư mục `Icons`, gồm hai kích thước 16×16 và 32×32, tone navy/cyan phẳng hiện đại.
+
 ## Bằng chứng kiểm thử
 
 Build Final ngày 28/10/2026 đạt **124/124 ca Revit**, gồm 38 ca hình học/hệ thống/hoàn tác và 86 tổ hợp tê, tê giảm, nối thẳng, giảm cỡ trong catalogue. Đây là phạm vi đã kiểm chứng, không phải chứng nhận xử lý được mọi mô hình hoặc mọi vị trí thực tế.

@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RevitAddIns>
   <AddIn Type="Application">
-    <Name>KMep PlumbingPro</Name>
-    <Assembly>D:\SDK_HD\KMep_PlumbingPro\KMepSupplyRouter2024\KMep.SupplyRouter2024.Final2.dll</Assembly>
+    <Name>KMep Hotloader</Name>
+    <Assembly>D:\SDK_HD\kmep\KMep.Hotloader.E804B75EFC93.dll</Assembly>
     <AddInId>182B8A1E-9045-45D9-B47C-3E619067A2A4</AddInId>
-    <FullClassName>KMep.Supply.App</FullClassName>
+    <FullClassName>KMep.Hotloader.App</FullClassName>
     <VendorId>KMEP</VendorId>
-    <VendorDescription>KMep Supply Router 3D - Revit 2024 mm</VendorDescription>
+    <VendorDescription>KMep modular hotloader - Revit 2024</VendorDescription>
   </AddIn>
 </RevitAddIns>
